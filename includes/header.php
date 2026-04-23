@@ -3,6 +3,20 @@
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
+
+// Fetch nav avatar when a user is logged in and $pdo is available
+$_navUser = null;
+if (!empty($_SESSION['user_id']) && isset($pdo)) {
+    $s = $pdo->prepare('SELECT name, profile_photo FROM users WHERE id = ? LIMIT 1');
+    $s->execute([(int)$_SESSION['user_id']]);
+    $_navUser = $s->fetch(PDO::FETCH_ASSOC);
+}
+$_navAvatarSrc = (!empty($_navUser['profile_photo']))
+    ? '/civicChoice/uploads/profiles/' . htmlspecialchars($_navUser['profile_photo'])
+    : null;
+$_navInitial = (!empty($_navUser['name']))
+    ? mb_strtoupper(mb_substr($_navUser['name'], 0, 1))
+    : '?';
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -55,10 +69,10 @@ if (session_status() === PHP_SESSION_NONE) {
 
     <!-- Logo -->
     <a href="/civicChoice/index.php"
-       style="display:flex; align-items:center; gap:0.55rem; text-decoration:none;">
+       style="display:flex; align-items:center; gap:0.65rem; text-decoration:none;">
       <img src="/civicChoice/assets/logo.png" alt="CivicChoice logo"
-           style="height:38px; width:38px; object-fit:contain; border-radius:6px;">
-      <span style="font-family:'Kalam',cursive; color:#2d5da1; font-size:1.75rem; font-weight:700; line-height:1;">
+           style="height:42px; width:42px; min-width:42px; object-fit:contain; border-radius:6px; display:block; flex:0 0 42px;">
+      <span style="display:inline-flex; align-items:center; font-family:'Kalam',cursive; color:#2d5da1; font-size:1.75rem; font-weight:700; line-height:1; padding-top:0.08rem;">
         Civic<span style="color:#ff4d4d;">Choice</span>
       </span>
     </a>
@@ -70,7 +84,38 @@ if (session_status() === PHP_SESSION_NONE) {
 
       <?php if (isset($_SESSION['user_id'])): ?>
         <a href="/civicChoice/vote.php" style="color: #2d2d2d;">Vote</a>
-        <a href="/civicChoice/profile.php" style="color: #2d2d2d;">Profile</a>
+
+        <!-- ── Profile avatar ── -->
+        <a href="/civicChoice/profile.php"
+           title="My Profile"
+           style="display:inline-flex; align-items:center; gap:0.45rem; text-decoration:none; color:#2d2d2d;">
+          <?php if ($_navAvatarSrc): ?>
+            <img src="<?= $_navAvatarSrc ?>"
+                 alt="Profile photo"
+                 style="width:34px; height:34px; border-radius:50%; object-fit:cover;
+                        border:2px solid #2d2d2d; box-shadow:2px 2px 0 #2d2d2d;
+                        transition:transform 0.18s, box-shadow 0.18s;
+                        flex:0 0 34px; display:block;"
+                 onmouseover="this.style.transform='scale(1.1) rotate(-4deg)';this.style.boxShadow='3px 3px 0 #2d5da1'"
+                 onmouseout="this.style.transform='';this.style.boxShadow='2px 2px 0 #2d2d2d'">
+          <?php else: ?>
+            <span style="width:34px; height:34px; border-radius:50%;
+                         background:#2d5da1; color:#fff;
+                         display:inline-flex; align-items:center; justify-content:center;
+                         font-family:'Kalam',cursive; font-size:1rem; font-weight:700;
+                         border:2px solid #2d2d2d; box-shadow:2px 2px 0 #2d2d2d;
+                         flex:0 0 34px; line-height:1;
+                         transition:transform 0.18s, box-shadow 0.18s;"
+                 onmouseover="this.style.transform='scale(1.1) rotate(-4deg)';this.style.boxShadow='3px 3px 0 #ff4d4d'"
+                 onmouseout="this.style.transform='';this.style.boxShadow='2px 2px 0 #2d2d2d'">
+              <?= htmlspecialchars($_navInitial) ?>
+            </span>
+          <?php endif; ?>
+          <span style="font-family:'Patrick Hand',cursive; font-size:1rem; max-width:120px;
+                       overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">
+            <?= htmlspecialchars($_navUser['name'] ?? 'Profile') ?>
+          </span>
+        </a>
         <?php if (($_SESSION['role'] ?? '') === 'admin'): ?>
           <a href="/civicChoice/admin/dashboard.php"
              style="color: #ff4d4d; font-weight: 700;">&#9881; Admin</a>
