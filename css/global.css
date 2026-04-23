@@ -1,0 +1,408 @@
+/* ============================================================
+   CivicChoice — global.css
+   Hand-Drawn Design System — loaded on EVERY page
+   ============================================================ */
+
+/* Google Fonts */
+@import url("https://fonts.googleapis.com/css2?family=Kalam:wght@700&family=Patrick+Hand&display=swap");
+
+/* ==================== DESIGN TOKENS ==================== */
+:root {
+  --bg: #fdfbf7;
+  --fg: #2d2d2d;
+  --muted: #e5e0d8;
+  --accent: #ff4d4d;
+  --accent-hover: #e03c3c;
+  --border: #2d2d2d;
+  --blue: #2d5da1;
+  --blue-hover: #234b87;
+  --green: #22c55e;
+  --shadow: 4px 4px 0px 0px #2d2d2d;
+  --shadow-lg: 8px 8px 0px 0px #2d2d2d;
+  --radius-wobbly: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  --radius-wobbly-md: 15px 255px 15px 225px / 225px 15px 255px 15px;
+}
+
+/* ==================== BASE ==================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--fg);
+  font-family: "Patrick Hand", cursive;
+  font-size: 1.1rem;
+  line-height: 1.6;
+  background-image: radial-gradient(#e5e0d8 1px, transparent 1px);
+  background-size: 24px 24px;
+  margin: 0;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5 {
+  font-family: "Kalam", cursive;
+  font-weight: 700;
+  margin-top: 0;
+}
+
+a {
+  color: var(--blue);
+  text-decoration: none;
+  transition: color 0.15s;
+}
+a:hover {
+  text-decoration: underline;
+  color: var(--blue-hover);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* ==================== BUTTONS ==================== */
+.btn-primary {
+  display: inline-block;
+  background: white;
+  color: var(--fg);
+  border: 3px solid var(--border);
+  border-radius: var(--radius-wobbly);
+  box-shadow: var(--shadow);
+  padding: 0.75rem 1.75rem;
+  font-family: "Patrick Hand", cursive;
+  font-size: 1rem;
+  cursor: pointer;
+  text-decoration: none;
+  transition:
+    transform 0.1s,
+    box-shadow 0.1s,
+    background 0.1s,
+    color 0.1s;
+  line-height: 1.4;
+}
+.btn-primary:hover {
+  background: var(--accent);
+  color: white;
+  box-shadow: 2px 2px 0px 0px var(--border);
+  transform: translate(2px, 2px);
+  text-decoration: none;
+}
+.btn-primary:active {
+  box-shadow: none;
+  transform: translate(4px, 4px);
+}
+
+.btn-secondary {
+  display: inline-block;
+  background: var(--muted);
+  color: var(--fg);
+  border: 3px solid var(--border);
+  border-radius: var(--radius-wobbly);
+  box-shadow: var(--shadow);
+  padding: 0.75rem 1.75rem;
+  font-family: "Patrick Hand", cursive;
+  font-size: 1rem;
+  cursor: pointer;
+  text-decoration: none;
+  transition:
+    transform 0.1s,
+    box-shadow 0.1s,
+    background 0.1s,
+    color 0.1s;
+}
+.btn-secondary:hover {
+  background: var(--blue);
+  color: white;
+  box-shadow: 2px 2px 0px 0px var(--border);
+  transform: translate(2px, 2px);
+  text-decoration: none;
+}
+
+.btn-yes {
+  display: inline-block;
+  background: var(--green);
+  color: white;
+  border: 3px solid var(--border);
+  border-radius: var(--radius-wobbly);
+  box-shadow: var(--shadow);
+  padding: 0.5rem 1.25rem;
+  font-family: "Patrick Hand", cursive;
+  font-size: 1rem;
+  cursor: pointer;
+  text-decoration: none;
+  transition:
+    transform 0.1s,
+    box-shadow 0.1s,
+    background 0.1s;
+}
+.btn-yes:hover {
+  background: #16a34a;
+  box-shadow: 2px 2px 0px 0px var(--border);
+  transform: translate(2px, 2px);
+  text-decoration: none;
+  color: white;
+}
+
+.btn-no {
+  display: inline-block;
+  background: var(--accent);
+  color: white;
+  border: 3px solid var(--border);
+  border-radius: var(--radius-wobbly);
+  box-shadow: var(--shadow);
+  padding: 0.5rem 1.25rem;
+  font-family: "Patrick Hand", cursive;
+  font-size: 1rem;
+  cursor: pointer;
+  text-decoration: none;
+  transition:
+    transform 0.1s,
+    box-shadow 0.1s,
+    background 0.1s;
+}
+.btn-no:hover {
+  background: var(--accent-hover);
+  box-shadow: 2px 2px 0px 0px var(--border);
+  transform: translate(2px, 2px);
+  text-decoration: none;
+  color: white;
+}
+
+.btn-danger {
+  display: inline-block;
+  background: #fef2f2;
+  color: var(--accent);
+  border: 2px solid var(--accent);
+  border-radius: var(--radius-wobbly);
+  padding: 0.4rem 1rem;
+  font-family: "Patrick Hand", cursive;
+  font-size: 0.9rem;
+  cursor: pointer;
+  text-decoration: none;
+  transition:
+    background 0.15s,
+    color 0.15s;
+}
+.btn-danger:hover {
+  background: var(--accent);
+  color: white;
+  text-decoration: none;
+}
+
+/* ==================== CARDS ==================== */
+.card {
+  background: white;
+  border: 2px solid var(--border);
+  border-radius: var(--radius-wobbly-md);
+  box-shadow: 3px 3px 0px 0px rgba(45, 45, 45, 0.15);
+  padding: 1.5rem;
+  transition:
+    transform 0.12s,
+    box-shadow 0.12s;
+}
+.card:hover {
+  transform: rotate(0.5deg);
+  box-shadow: 6px 6px 0px 0px rgba(45, 45, 45, 0.18);
+}
+
+.card-yellow {
+  background: #fff9c4;
+}
+
+.card-tape::before {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 18px;
+  background: rgba(200, 200, 200, 0.5);
+  margin: -2.5rem auto 1rem;
+  transform: rotate(-1deg);
+  border-radius: 2px;
+}
+
+/* ==================== INPUTS ==================== */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+input[type="file"],
+select,
+textarea {
+  border: 2px solid var(--border);
+  border-radius: var(--radius-wobbly);
+  font-family: "Patrick Hand", cursive;
+  font-size: 1rem;
+  background: white;
+  color: var(--fg);
+  padding: 0.6rem 1rem;
+  width: 100%;
+  display: block;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+input[type="file"] {
+  padding: 0.4rem 0.75rem;
+}
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(45, 93, 161, 0.2);
+}
+
+label {
+  display: block;
+  font-family: "Patrick Hand", cursive;
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+  color: var(--fg);
+}
+
+.form-group {
+  margin-bottom: 1.25rem;
+}
+
+/* ==================== ALERTS / MESSAGES ==================== */
+.alert {
+  padding: 0.75rem 1.25rem;
+  border: 2px solid var(--border);
+  border-radius: var(--radius-wobbly);
+  margin-bottom: 1.25rem;
+  font-family: "Patrick Hand", cursive;
+  font-size: 0.95rem;
+}
+.alert-error {
+  background: #fef2f2;
+  color: #b91c1c;
+  border-color: #fca5a5;
+}
+.alert-success {
+  background: #f0fdf4;
+  color: #15803d;
+  border-color: #86efac;
+}
+.alert-info {
+  background: #eff6ff;
+  color: #1d4ed8;
+  border-color: #93c5fd;
+}
+
+/* ==================== BADGES ==================== */
+.badge {
+  display: inline-block;
+  padding: 0.2rem 0.75rem;
+  border: 2px solid var(--border);
+  border-radius: var(--radius-wobbly);
+  font-family: "Patrick Hand", cursive;
+  font-size: 0.8rem;
+  background: var(--muted);
+}
+.badge-yes {
+  background: #dcfce7;
+  color: #15803d;
+  border-color: #86efac;
+}
+.badge-no {
+  background: #fef2f2;
+  color: #b91c1c;
+  border-color: #fca5a5;
+}
+.badge-blue {
+  background: #dbeafe;
+  color: #1d4ed8;
+  border-color: #93c5fd;
+}
+.badge-gold {
+  background: #fef9c3;
+  color: #854d0e;
+  border-color: #fde047;
+}
+.badge-silver {
+  background: #f1f5f9;
+  color: #475569;
+  border-color: #cbd5e1;
+}
+.badge-bronze {
+  background: #fef3c7;
+  color: #92400e;
+  border-color: #fcd34d;
+}
+
+/* ==================== UTILITIES ==================== */
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+.section {
+  padding: 4rem 0;
+}
+
+.text-accent {
+  color: var(--accent);
+}
+.text-blue {
+  color: var(--blue);
+}
+.text-muted {
+  color: #6b7280;
+}
+
+.divider {
+  border: none;
+  border-top: 2px dashed var(--muted);
+  margin: 2rem 0;
+}
+
+/* ==================== TABLES ==================== */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: "Patrick Hand", cursive;
+  font-size: 1rem;
+}
+.data-table th {
+  background: var(--fg);
+  color: white;
+  font-family: "Kalam", cursive;
+  font-size: 1rem;
+  padding: 0.75rem 1rem;
+  text-align: left;
+  border: 2px solid var(--border);
+}
+.data-table td {
+  padding: 0.65rem 1rem;
+  border: 1px solid var(--muted);
+  vertical-align: middle;
+}
+.data-table tr:nth-child(even) {
+  background: var(--bg);
+}
+.data-table tr:nth-child(odd) {
+  background: white;
+}
+.data-table tr:hover {
+  background: #f0f4ff;
+}
+
+/* ==================== RESPONSIVE HELPERS ==================== */
+@media (max-width: 768px) {
+  .container {
+    padding: 0 1rem;
+  }
+  h1 {
+    font-size: 2rem;
+  }
+  .hide-mobile {
+    display: none;
+  }
+}

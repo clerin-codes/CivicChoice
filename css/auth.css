@@ -1,0 +1,108 @@
+/* ============================================================
+   CivicChoice — auth.css
+   Styles for login.php, register.php, forgot_password.php,
+   verify_otp.php, reset_password.php
+   ============================================================ */
+
+/* ---- Auth wrapper: vertically centered card ---- */
+.auth-wrapper {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  min-height: 70vh;
+  padding: 3rem 1rem;
+}
+
+.auth-card {
+  background: white;
+  border: 3px solid var(--border);
+  border-radius: var(--radius-wobbly-md);
+  box-shadow: var(--shadow-lg);
+  padding: 2.5rem 2.75rem;
+  width: 100%;
+  max-width: 460px;
+}
+
+.auth-card h1,
+.auth-card h2 {
+  text-align: center;
+  margin-bottom: 0.4rem;
+  font-size: 2rem;
+  color: var(--blue);
+}
+
+.auth-card .auth-subtitle {
+  text-align: center;
+  color: #6b7280;
+  font-size: 0.95rem;
+  margin-bottom: 2rem;
+}
+
+.auth-card .divider-text {
+  text-align: center;
+  color: #9ca3af;
+  font-size: 0.85rem;
+  margin: 1.25rem 0;
+  position: relative;
+}
+.auth-card .divider-text::before,
+.auth-card .divider-text::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 35%;
+  height: 1px;
+  background: var(--muted);
+}
+.auth-card .divider-text::before {
+  left: 0;
+}
+.auth-card .divider-text::after {
+  right: 0;
+}
+
+.auth-card .form-footer {
+  text-align: center;
+  margin-top: 1.5rem;
+  font-size: 0.95rem;
+  color: #6b7280;
+}
+
+/* ---- OTP Input ---- */
+.otp-inputs {
+  display: flex;
+  gap: 0.6rem;
+  justify-content: center;
+  margin: 1.5rem 0;
+}
+.otp-inputs input {
+  width: 3rem;
+  height: 3.5rem;
+  text-align: center;
+  font-size: 1.5rem;
+  font-family: "Kalam", cursive;
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  background: white;
+  caret-color: var(--blue);
+  padding: 0;
+}
+.otp-inputs input:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(45, 93, 161, 0.2);
+  outline: none;
+}
+
+/* ---- Password strength hint ---- */
+.password-hint {
+  font-size: 0.8rem;
+  color: #9ca3af;
+  margin-top: 0.25rem;
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 500px) {
+  .auth-card {
+    padding: 2rem 1.5rem;
+  }
+}

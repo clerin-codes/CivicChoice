@@ -1,0 +1,182 @@
+/* ============================================================
+   CivicChoice — admin.css
+   Styles for all admin/ pages
+   ============================================================ */
+
+/* ---- Admin Layout (sidebar + content) ---- */
+.admin-layout {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+/* ---- Sidebar ---- */
+.admin-sidebar {
+  background: white;
+  border: 2px solid var(--border);
+  border-radius: var(--radius-wobbly-md);
+  box-shadow: var(--shadow);
+  padding: 1.5rem 1.25rem;
+  position: sticky;
+  top: 80px;
+}
+.admin-sidebar h3 {
+  font-size: 1rem;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 1rem;
+}
+.admin-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: 6px;
+  color: var(--fg);
+  font-family: "Patrick Hand", cursive;
+  font-size: 1rem;
+  text-decoration: none;
+  transition:
+    background 0.12s,
+    color 0.12s;
+  margin-bottom: 0.25rem;
+}
+.admin-nav-link:hover,
+.admin-nav-link.active {
+  background: var(--blue);
+  color: white;
+  text-decoration: none;
+}
+
+/* ---- Admin Content Area ---- */
+.admin-content {
+  min-height: 60vh;
+}
+
+.admin-page-title {
+  font-size: 2rem;
+  color: var(--blue);
+  margin-bottom: 1.75rem;
+}
+
+/* ---- Stats Cards ---- */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 2.5rem;
+}
+.stat-card {
+  background: white;
+  border: 2px solid var(--border);
+  border-radius: var(--radius-wobbly-md);
+  box-shadow: 3px 3px 0px rgba(45, 45, 45, 0.13);
+  padding: 1.5rem 1.75rem;
+  text-align: center;
+}
+.stat-card .stat-number {
+  font-family: "Kalam", cursive;
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--blue);
+  display: block;
+  line-height: 1;
+  margin-bottom: 0.25rem;
+}
+.stat-card .stat-label {
+  font-size: 0.9rem;
+  color: #6b7280;
+}
+
+/* ---- Admin Tables ---- */
+.admin-table-wrap {
+  background: white;
+  border: 2px solid var(--border);
+  border-radius: var(--radius-wobbly-md);
+  box-shadow: 3px 3px 0px rgba(45, 45, 45, 0.1);
+  overflow: hidden;
+  margin-bottom: 2rem;
+}
+.admin-table-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  border-bottom: 2px solid var(--border);
+  background: var(--bg);
+}
+.admin-table-header h2 {
+  font-size: 1.25rem;
+  margin: 0;
+  color: var(--fg);
+}
+
+/* ---- Chart Containers ---- */
+.charts-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+.chart-card {
+  background: white;
+  border: 2px solid var(--border);
+  border-radius: var(--radius-wobbly-md);
+  box-shadow: 3px 3px 0px rgba(45, 45, 45, 0.1);
+  padding: 1.5rem;
+}
+.chart-card h3 {
+  font-size: 1.2rem;
+  color: var(--blue);
+  margin-bottom: 1rem;
+}
+.chart-canvas-wrap {
+  position: relative;
+  height: 280px;
+}
+
+/* ---- Form Panel (add/edit forms in admin) ---- */
+.admin-form-panel {
+  background: white;
+  border: 2px solid var(--border);
+  border-radius: var(--radius-wobbly-md);
+  box-shadow: var(--shadow);
+  padding: 2rem;
+  margin-bottom: 2rem;
+}
+.admin-form-panel h2 {
+  font-size: 1.4rem;
+  color: var(--blue);
+  margin-bottom: 1.5rem;
+}
+
+/* ---- Quick Actions ---- */
+.quick-actions {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 2rem;
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 900px) {
+  .admin-layout {
+    grid-template-columns: 1fr;
+  }
+  .admin-sidebar {
+    position: static;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding: 1rem;
+  }
+  .admin-sidebar h3 {
+    width: 100%;
+    margin-bottom: 0.25rem;
+  }
+  .charts-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,19 @@
+# CivicChoice — Optional URL & security rules for XAMPP
+
+# Prevent directory listings
+
+Options -Indexes
+
+# Block direct access to config and includes
+
+<FilesMatch "^(db\.php|auth_check\.php)$">
+Order allow,deny
+Deny from all
+</FilesMatch>
+
+# Block PHP execution inside uploads folder
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^uploads/.*\.php$ - [F,L]
+</IfModule>

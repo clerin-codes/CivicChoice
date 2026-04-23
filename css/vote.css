@@ -1,0 +1,180 @@
+/* ============================================================
+   CivicChoice — vote.css
+   Styles for vote.php
+   ============================================================ */
+
+/* ---- Vote Page Header ---- */
+.vote-header {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+.vote-header h1 {
+  font-size: 2.5rem;
+  color: var(--blue);
+}
+
+/* ---- Single Product Vote Card ---- */
+.vote-product-card {
+  background: white;
+  border: 3px solid var(--border);
+  border-radius: var(--radius-wobbly-md);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  max-width: 640px;
+  margin: 0 auto;
+}
+.vote-product-card img {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+  border-bottom: 3px solid var(--border);
+}
+
+.vote-product-body {
+  padding: 2rem;
+}
+.vote-product-body h2 {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+  color: var(--fg);
+}
+.vote-product-body p {
+  color: #4b5563;
+  margin-bottom: 1.25rem;
+  line-height: 1.7;
+}
+
+/* ---- Vote Action Area ---- */
+.vote-action {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 1.5rem;
+}
+
+.vote-counts-detail {
+  display: flex;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+  padding: 1rem 1.25rem;
+  background: var(--bg);
+  border: 2px dashed var(--muted);
+  border-radius: var(--radius-wobbly);
+  align-items: center;
+  flex-wrap: wrap;
+}
+.vote-count-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.1rem;
+  font-family: "Kalam", cursive;
+}
+.vote-count-yes {
+  color: #15803d;
+}
+.vote-count-no {
+  color: #b91c1c;
+}
+
+/* ---- Vote List (all products) ---- */
+.vote-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.75rem;
+}
+
+.vote-list-card {
+  background: white;
+  border: 2px solid var(--border);
+  border-radius: var(--radius-wobbly-md);
+  box-shadow: 3px 3px 0px rgba(45, 45, 45, 0.12);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  transition:
+    transform 0.1s,
+    box-shadow 0.1s;
+}
+.vote-list-card:hover {
+  transform: rotate(0.4deg) translateY(-2px);
+  box-shadow: 5px 5px 0px rgba(45, 45, 45, 0.15);
+}
+
+.vote-list-card h3 {
+  font-size: 1.25rem;
+  margin: 0;
+  color: var(--fg);
+}
+
+.vote-buttons {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 0.5rem;
+}
+
+/* ---- Already Voted Badge ---- */
+.voted-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 1rem;
+  border-radius: var(--radius-wobbly);
+  font-family: "Patrick Hand", cursive;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border: 2px solid;
+}
+.voted-badge-yes {
+  background: #dcfce7;
+  color: #15803d;
+  border-color: #86efac;
+}
+.voted-badge-no {
+  background: #fef2f2;
+  color: #b91c1c;
+  border-color: #fca5a5;
+}
+
+/* ---- Progress Bars ---- */
+.vote-bar-wrapper {
+  margin-top: 0.5rem;
+}
+.vote-bar-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  margin-bottom: 0.25rem;
+}
+.vote-bar-track {
+  height: 10px;
+  background: var(--muted);
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+.vote-bar-fill-yes {
+  height: 100%;
+  background: var(--green);
+  border-radius: 999px;
+  transition: width 0.4s ease;
+}
+.vote-bar-fill-no {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 999px;
+  transition: width 0.4s ease;
+}
+
+@media (max-width: 640px) {
+  .vote-list {
+    grid-template-columns: 1fr;
+  }
+  .vote-product-card img {
+    height: 200px;
+  }
+}
