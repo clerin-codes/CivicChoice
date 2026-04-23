@@ -34,7 +34,10 @@ if (session_status() === PHP_SESSION_NONE) {
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@700&family=Patrick+Hand&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@700&family=Patrick+Hand&family=Caveat:wght@400..700&display=swap" rel="stylesheet">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="/civicChoice/assets/logo.png">
 
   <!-- Global CSS (always loaded) -->
   <link rel="stylesheet" href="/civicChoice/css/global.css">
@@ -52,8 +55,12 @@ if (session_status() === PHP_SESSION_NONE) {
 
     <!-- Logo -->
     <a href="/civicChoice/index.php"
-       style="font-family: 'Kalam', cursive; color: #2d5da1; font-size: 1.75rem; font-weight: 700; text-decoration: none;">
-      Civic<span style="color: #ff4d4d;">Choice</span>
+       style="display:flex; align-items:center; gap:0.55rem; text-decoration:none;">
+      <img src="/civicChoice/assets/logo.png" alt="CivicChoice logo"
+           style="height:38px; width:38px; object-fit:contain; border-radius:6px;">
+      <span style="font-family:'Kalam',cursive; color:#2d5da1; font-size:1.75rem; font-weight:700; line-height:1;">
+        Civic<span style="color:#ff4d4d;">Choice</span>
+      </span>
     </a>
 
     <!-- Desktop Nav -->

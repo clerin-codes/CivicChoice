@@ -63,25 +63,110 @@ include 'includes/header.php';
 ?>
 
 <!-- Hero Banner -->
-<section class="hero">
-  <h1>&#127912; Discover Local Culture</h1>
-  <p>Browse and vote on the best cultural products, events, and services in your community.</p>
-  <?php if (!isset($_SESSION['user_id'])): ?>
-    <a href="/civicChoice/register.php" class="btn-primary"
-       style="background: white; color: #2d5da1; margin-right: 0.75rem;">Join Now</a>
-    <a href="/civicChoice/top_rated.php" class="btn-secondary"
-       style="background: rgba(255,255,255,0.15); color: white; border-color: rgba(255,255,255,0.5);">
-      Top Rated &#127942;
-    </a>
-  <?php else: ?>
-    <a href="/civicChoice/vote.php" class="btn-primary"
-       style="background: white; color: #2d5da1; margin-right: 0.75rem;">Vote Now</a>
-    <a href="/civicChoice/top_rated.php" class="btn-secondary"
-       style="background: rgba(255,255,255,0.15); color: white; border-color: rgba(255,255,255,0.5);">
-      Leaderboard &#127942;
-    </a>
-  <?php endif; ?>
+<section class="hero hero--animated">
+  <!-- MagicRings WebGL canvas — fills the hero background -->
+  <canvas id="heroRings" aria-hidden="true"></canvas>
+
+  <div class="hero-content">
+    <!-- Emoji bounces in -->
+    <span class="hero-icon" aria-hidden="true">🎨</span>
+
+    <!-- Clip-reveal title — each word slides up from behind a mask -->
+    <h1 class="hero-title" id="heroTitle" aria-label="Discover Local Culture">
+      <span class="vp-word" data-accent="false">Discover</span>
+      <span class="vp-word" data-accent="false">Local </span>
+      <span class="vp-word" data-accent="true">Culture </span>
+    </h1>
+
+    <!-- Subtitle fades in after title -->
+    <p class="hero-sub">Browse and vote on the best cultural products, events, and services in your community.</p>
+
+    <!-- CTA buttons slide up last -->
+    <div class="hero-cta">
+      <?php if (!isset($_SESSION['user_id'])): ?>
+        <a href="/civicChoice/register.php" class="btn-primary hero-btn"
+           style="background: white; color: #2d5da1; margin-right: 0.75rem;">Join Now</a>
+        <a href="/civicChoice/top_rated.php" class="btn-secondary hero-btn hero-btn--sec"
+           style="background: rgba(255,255,255,0.15); color: white; border-color: rgba(255,255,255,0.5);">
+          Top Rated 🏆
+        </a>
+      <?php else: ?>
+        <a href="/civicChoice/vote.php" class="btn-primary hero-btn"
+           style="background: white; color: #2d5da1; margin-right: 0.75rem;">Vote Now</a>
+        <a href="/civicChoice/top_rated.php" class="btn-secondary hero-btn hero-btn--sec"
+           style="background: rgba(255,255,255,0.15); color: white; border-color: rgba(255,255,255,0.5);">
+          Leaderboard 🏆
+        </a>
+      <?php endif; ?>
+    </div>
+  </div>
 </section>
+
+<!-- ── Marquee Strip ──────────────────────────────────────── -->
+<?php
+$marqueeItemsA = ['Vote Now 🗳️', 'Community Choice', 'Top Rated ⭐', 'Discover Local Culture', 'Be Heard', 'Your Vote Counts', 'CivicChoice'];
+$marqueeItemsB = ['Cultural Products', 'Support Local', 'Rate & Review', 'Community Driven', 'Make an Impact', 'Join the Vote', 'Browse Events'];
+$sepA = '<span class="marquee-star">✦</span>';
+$sepB = '<span class="marquee-star">◆</span>';
+
+// Build inner content (doubled for seamless loop)
+function buildMarqueeRow(array $items, string $sep): string {
+    $html = '';
+    foreach ($items as $item) {
+        $html .= '<span class="marquee-item">' . htmlspecialchars($item) . '</span>' . $sep;
+    }
+    return $html . $html; // duplicate for seamless loop
+}
+?>
+
+<div class="marquee-strip" aria-hidden="true">
+  <div class="marquee-inner">
+    <?= buildMarqueeRow($marqueeItemsA, $sepA) ?>
+  </div>
+</div>
+<div class="marquee-strip" aria-hidden="true">
+  <div class="marquee-inner going-right">
+    <?= buildMarqueeRow($marqueeItemsB, $sepB) ?>
+  </div>
+</div>
+
+<!-- ── Orbit Showcase ─────────────────────────────────────── -->
+<?php
+$orbitImages = [
+    'civicChoice1.jpg', 'civicChoice2.jpg', 'civicChoice3.jpg',
+    'civicChoice4.jpg', 'civicChoice5.jpg', 'civicChoice6.jpg',
+];
+?>
+<div class="orbit-section">
+  <!-- Animated centre text -->
+  <div class="orbit-heading-wrap">
+    <p class="orbit-eyebrow">✦ Explore ✦</p>
+    <h2 class="orbit-headline">
+      <span class="oh-word" style="--i:0"><span class="oh-inner">Community</span></span>
+      <span
+        class="orbit-rotating"
+        id="orbitRotatingText"
+        data-texts="Showcase|Stories|Culture|Voices"
+        data-rotation-interval="2200"
+      >
+        <span class="orbit-rotating-sr">Community Showcase</span>
+        <span class="orbit-rotating-stage" aria-hidden="true"></span>
+      </span>
+    </h2>
+    <p class="orbit-sub">Real people. Real culture. Real votes.</p>
+  </div>
+  <div class="orbit-outer">
+    <div class="orbit-wrap" id="orbitWrap">
+      <?php foreach ($orbitImages as $i => $imgFile): ?>
+        <div class="orbit-item" data-index="<?= $i ?>">
+          <img src="/civicChoice/assets/<?= htmlspecialchars($imgFile) ?>"
+               alt="Community image <?= $i + 1 ?>"
+               draggable="false">
+        </div>
+      <?php endforeach; ?>
+    </div>
+  </div>
+</div>
 
 <!-- Category Filter Tabs -->
 <div class="category-tabs">
@@ -182,3 +267,33 @@ include 'includes/header.php';
 <?php endif; ?>
 
 <?php include 'includes/footer.php'; ?>
+<script src="/civicChoice/js/magic_rings.js"></script>
+<script src="/civicChoice/js/home_animations.js"></script>
+<script>
+  // Boot MagicRings on the hero canvas
+  (function () {
+    var canvas = document.getElementById('heroRings');
+    if (!canvas) return;
+    new MagicRings(canvas, {
+      color:         '#4a7fd4',
+      colorTwo:      '#ff6b6b',
+      ringCount:     7,
+      speed:         0.7,
+      attenuation:   9,
+      lineThickness: 2.2,
+      baseRadius:    0.28,
+      radiusStep:    0.11,
+      scaleRate:     0.12,
+      opacity:       0.75,
+      noiseAmount:   0.05,
+      ringGap:       1.6,
+      fadeIn:        0.6,
+      fadeOut:       0.55,
+      followMouse:   true,
+      mouseInfluence:0.12,
+      hoverScale:    1.1,
+      parallax:      0.03,
+      clickBurst:    true,
+    });
+  }());
+</script>
